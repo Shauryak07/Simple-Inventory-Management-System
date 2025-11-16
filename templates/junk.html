@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .container{
+            border: 2px solid red;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr;
+        }
+
+        .left{
+            border: 2px solid black;
+            display: inline-flex;
+            padding-left: 10px;
+            justify-items: start;
+            align-self: center;
+            
+        }
+
+        .right{
+            border: 2px solid green;
+            justify-items: end;
+            align-self: center;
+        }
+
+        .right li {
+            display: inline-flex;
+        }
+        
+
+    </style>
+
+
+</head>
+
+<body>
+    <header class="container" >
+        <!-- left -->
+        <div class="left">
+            <img style="padding-right: 10px;" width="35px" src="../static/images/svg/box-seam-fill.svg" alt="">
+            <h1>Heading</h1>
+        </div>
+
+        <!-- right -->
+        <div class="right">
+            <nav>
+                <ul style="list-style-type: none ;font-size: 1.2em;">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Add Product</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+</body>
+
+</html>

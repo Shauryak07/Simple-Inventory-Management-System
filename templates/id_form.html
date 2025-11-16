@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %} Make the Change {% endblock %}
+
+
+
+{% block content %}
+
+<div class="container text-center">
+    <form action="" method="POST">
+        {{ form.hidden_tag() }}
+
+        <!-- Product Name -->
+        <div class="mb-3">
+            {{ form.id.label(class="form-label fs-3") }}
+            {{ form.id(class="form-control w-25  mx-auto", placeholder="1") }}
+        </div>
+
+        <!-- Submit Button -->
+        {{ form.submit(class="btn btn-primary w-30") }}
+
+    </form>
+
+</div>
+
+
+
+
+{% endblock %}

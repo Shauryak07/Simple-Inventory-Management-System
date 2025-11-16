@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %}Make the Change!{% endblock %}
+ 
+{% block styles %}
+  {{ super() }}  {# keeps the base CSS #}
+
+  <style>
+    .readonly {
+      background-color: #3a3f47;
+    }
+
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="bd-example mx-auto border-0" style="max-width: 600px;">
+
+    <form action="{{ url_for('edit',primary_key=product.id) }}" method="POST">
+      {{ form.hidden_tag() }}
+
+      <!-- ID -->
+      <div class="mb-3">
+        {{ form.id.label(class="form-label") }}
+        {{ form.id(class="form-control readonly", value=product.id, readonly=True) }}
+      </div>
+
+      <!-- Product Name -->
+      <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control readonly", placeholder=product.name ,readonly=True) }}
+      </div>
+
+
+      <!-- Quantity -->
+      <div class="mb-3">
+        {{ form.quantity.label(class="form-label") }}
+        {{ form.quantity(class="form-control ", placeholder=product.quantity) }}
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        {{ form.price.label(class="form-label") }}
+        {{ form.price(class="form-control", placeholder=product.price) }}
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control readonly", placeholder=product.description, rows="3")
+        }}
+      </div>
+
+      <!-- Submit Button -->
+      {{ form.submit(class="btn btn-primary w-100",value="Save Changes") }}
+
+    </form>
+
+  </div>
+
+  
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+<!-- Add/edit Products -->
+{% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %} Fill The Inventory! {% endblock %}
+
+
+
+{% block content %}
+<!-- <div class="container">
+    <div class="bd-example mx-5 border-0" bis_skin_checked="1"> <form>
+  <div class="mb-3  " bis_skin_checked="1">
+    <label for="exampleInputEmail1" class="form-label">Product Name</label>
+    <input type="email" placeholder="Mouse"  class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  <div class="mb-3" bis_skin_checked="1">
+    <label for="exampleInputPassword1" class="form-label">Quantity</label>
+    <input type="password" placeholder="10" class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3" bis_skin_checked="1">
+    <label for="exampleInputPassword1" class="form-label">Price</label>
+    <input type="password" placeholder="$40.2" class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3" bis_skin_checked="1">
+    <label for="exampleInputPassword1" class="form-label">Description</label>
+    <input type="password" placeholder="Ergonomic wireless mouse with USB receiver." class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3 form-check" bis_skin_checked="1">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Yes i have rechecked the details before submitting.</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form> </div>
+</div> -->
+
+
+<!-- {{ render_form(form, novalidate=True) }} -->
+
+
+<div class="container mt-5">
+  <div class="bd-example mx-auto border-0" style="max-width: 600px;">
+
+    <form action="{{ url_for('add') }}" method="POST">
+      {{ form.hidden_tag() }}
+
+
+      <!-- Product Name -->
+      <div class="mb-3">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control", placeholder="Wireless Mouse") }}
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-3">
+        {{ form.quantity.label(class="form-label") }}
+        {{ form.quantity(class="form-control", placeholder="10") }}
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        {{ form.price.label(class="form-label") }}
+        {{ form.price(class="form-control", placeholder="40.20") }}
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", placeholder="Ergonomic wireless mouse with USB receiver.", rows="3")
+        }}
+      </div>
+
+      <!-- Submit Button -->
+      {{ form.submit(class="btn btn-primary w-100", value="Add Product") }}
+
+    </form>
+
+  </div>
+</div>
+
+
+{% endblock %}

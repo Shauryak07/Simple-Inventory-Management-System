@@ -1,0 +1,93 @@
+<!-- List Of Products -->
+{% extends "base.html" %}
+{% block title %} Home {% endblock %}
+
+{% block content %}
+
+<div class="container my-5" bis_skin_checked="1">
+    <div class="p-5 text-center bg-body-tertiary rounded-3" bis_skin_checked="1"> <img
+            src="../static/assets/svg/truck.svg" alt="" width="100">
+        </svg>
+        <h1 class="text-body-emphasis">Product Inventory</h1>
+        <p class="col-lg-8 mx-auto fs-5 text-muted">
+            Your inventory on your fingertips.
+        </p>
+        <div class="d-inline-flex gap-2 mb-5">
+
+            <!-- Add Products Button -->
+            <a href="{{ url_for('add') }}"
+                class="d-inline-flex align-items-center btn btn-primary btn-lg px-4 rounded-pill">
+                Add Products
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                    class="bi bi-arrow-right-short ms-2" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8" />
+                </svg>
+            </a>
+
+            <!-- Buy Me a Coffee Button -->
+            <a href="{{ url_for('inventory') }}"
+                class="btn btn-outline-secondary btn-lg px-4 rounded-pill">
+                Current Inventory ->
+            </a>
+
+        </div>
+    </div>
+
+
+
+</div>
+
+<div class="container px-4 py-5">
+    <h2 class="pb-2 border-bottom">Inventory Management System Features</h2>
+    <div class="row row-cols-1 row-cols-md-2 align-items-md-center g-5 py-5">
+        <!-- Left column: intro -->
+        <div class="col d-flex flex-column align-items-start gap-2">
+            <h2 class="fw-bold text-body-emphasis">Manage your inventory easily</h2>
+            <p class="text-body-secondary">
+                This system allows you to add new products, update existing ones, delete unwanted items, 
+                and view all products in your inventory. Simple, fast, and efficient.
+            </p>
+            <a href="https://youtu.be/xvFZjo5PgG0?si=yQPtzb0p_B4fmMPl" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+
+        <!-- Right column: features grid -->
+        <div class="col">
+            <div class="row row-cols-1 row-cols-sm-2 g-4">
+                <!-- Feature 1: Add Product -->
+                <div class="col d-flex flex-column gap-2">
+                    <h4 class="fw-semibold mb-0 text-body-emphasis">Add Product</h4>
+                    <p class="text-body-secondary">Easily add new products to your inventory with all necessary details.</p>
+                </div>
+
+                <!-- Feature 2: Edit Product -->
+                <div class="col d-flex flex-column gap-2">
+                    <h4 class="fw-semibold mb-0 text-body-emphasis">Edit Product</h4>
+                    <p class="text-body-secondary">Update product details whenever changes are needed.</p>
+                </div>
+
+                <!-- Feature 3: Delete Product -->
+                <div class="col d-flex flex-column gap-2">
+                    <h4 class="fw-semibold mb-0 text-body-emphasis"> Delete Product</h4>
+                    <p class="text-body-secondary">Remove products from your inventory that are no longer needed.</p>
+                </div>
+
+                <!-- Feature 4: View Products -->
+                <div class="col d-flex flex-column gap-2">
+                    <h4 class="fw-semibold mb-0 text-body-emphasis">View Products</h4>
+                    <p class="text-body-secondary">Browse and search through all products in your inventory easily.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% block footer %}
+
+{% include "footer.html" %}
+
+{% endblock %}
+
+{% endblock %}
